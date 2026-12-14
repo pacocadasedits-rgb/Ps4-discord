@@ -7,11 +7,11 @@ mkdir -p out
 {
   echo "OO_PS4_TOOLCHAIN=$OO_PS4_TOOLCHAIN"
   ls -la "$OO_PS4_TOOLCHAIN"
-  echo "--- sample"
-  find sample -type f | sort
+  echo "--- hello_world"
+  find hello_world -type f | sort
 } 2>&1 | tee out/layout.txt || true
 
-cd sample
+cd hello_world
 make 2>&1 | tee ../out/make.log
 PkgTool.Core pkg_build pkg/pkg.gp4 . 2>&1 | tee ../out/pkg.log
 

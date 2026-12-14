@@ -21,7 +21,7 @@ jobs:
       - name: Build with OpenOrbis toolchain
         run: |
           ls oo-src/samples
-          cp -r oo-src/samples/hello_world sample
+          cp -r oo-src/samples/hello_world hello_world
           docker run --rm --user root -w /workspace -v "$PWD":/workspace \
             openorbisofficial/toolchain:latest bash action.sh
 
