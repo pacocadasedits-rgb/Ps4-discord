@@ -11,19 +11,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Get OpenOrbis samples
+      - name: Get OpenOrbis repo (v0.5.4)
         uses: actions/checkout@v4
         with:
           repository: OpenOrbis/OpenOrbis-PS4-Toolchain
+          ref: v0.5.4
           path: oo-src
-          sparse-checkout: samples
 
-      - name: Build with OpenOrbis toolchain
+      - name: Build toolchain image
         run: |
-          ls oo-src/samples
+          docker build -t oo-toolchain \
+            --build-arg OO_TOOLCHAIN_VERSION=v0.5.4 oo-src
+
+      - name: Build PKG
+        run: |
           cp -r oo-src/samples/hello_world oo-src/samples/_common .
           docker run --rm --user root -w /workspace -v "$PWD":/workspace \
-            openorbisofficial/toolchain:latest bash action.sh
+            oo-toolchain bash action.sh
 
       - name: Upload output
         if: always()
