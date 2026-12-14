@@ -1,0 +1,22 @@
+name: build-pkg
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: OpenOrbis toolchain
+        uses: OpenOrbis/toolchain-action@main
+        with:
+          version: latest
+          command: bash action.sh
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps4-pkg
+          path: out/
+          if-no-files-found: warn
